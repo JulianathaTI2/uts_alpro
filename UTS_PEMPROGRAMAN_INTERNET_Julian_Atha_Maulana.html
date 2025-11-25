@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>MOODUP – MOOD + UP!</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;400&family=Open+Sans:wght@400;700&display=swap">
+  <style>
+    body {
+      font-family: 'Open Sans', Arial, sans-serif;
+      margin: 0;
+      background: #fff5ee;
+      color: #3e2723;
+    }
+    .top-bar {
+      background: #fddada;
+      color: #4e2d11;
+      font-size: .92rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: .35rem 12vw .35rem 12vw;
+    }
+    .top-bar a {
+      color: #4e2d11;
+      margin-left: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .header {
+      background: #3f2915;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.8rem 12vw;
+    }
+    .logo {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1.6rem;
+      letter-spacing: 1px;
+      color: #ffd85c;
+    }
+    .header-contact {
+      font-size: .97rem;
+      display: flex;
+      align-items: center;
+    }
+    .header-contact i {
+      margin-right: .5em;
+      color: #ffd85c;
+    }
+    nav {
+      background: #332212;
+      padding: .3rem 12vw;
+    }
+    .nav-menu {
+      margin: 0;
+      padding: 0;
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+    .nav-menu li { display: inline-block; }
+    .nav-menu a {
+      color: #ffd85c;
+      text-decoration: none;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      padding: .77em .22em;
+      transition: color 0.13s;
+    }
+    .nav-menu a.active, .nav-menu a:hover { color: #fff; }
+    .hero {
+      background-image: url('https://images.unsplash.com/photo-1549007994-cb92caebd54b?fit=crop&w=1200&q=80');
+      background-size: cover;
+      background-position: center;
+      min-height: 395px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      color: #fff;
+      box-shadow: 0 3px 15px #552a0c18;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, #331c0db0 60%, #fff0 100%);
+      z-index: 1;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      margin-left: 12vw;
+      max-width: 470px;
+    }
+    .hero-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: #ffd85c;
+      line-height: 1.16;
+      text-shadow: 0 2px 12px #27140060;
+    }
+    .hero-desc {
+      font-size: 1.18rem;
+      margin-bottom: 1.8rem;
+      color: #fff;
+      max-width: 420px;
+      text-shadow: 0 2px 8px #14070150;
+    }
+    .hero-btns a {
+      background: #ffd85c;
+      color: #3f2915;
+      font-weight: bold;
+      font-family: 'Montserrat',sans-serif;
+      text-decoration: none;
+      font-size: 1.09rem;
+      padding: .8rem 2.3rem .8rem 2.3rem;
+      border-radius: 2rem;
+      margin-right: 1.2rem;
+      transition: background .18s, color .19s, box-shadow .19s;
+      box-shadow: 0 3px 16px #23130028;
+      display:inline-block;
+      letter-spacing:.5px;
+    }
+    .hero-btns a:hover {
+      background: #f1bb2b;
+      color: #2e1400;
+    }
+
+    .main-section {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.1rem;
+      padding: 3rem 12vw 2rem 12vw;
+      background: #fff6e3;
+    }
+    .about-img-box {
+      min-width: 270px;
+      max-width: 420px;
+      flex: 1 1 310px;
+      border-radius: 1.5rem;
+      overflow: hidden;
+      box-shadow: 0 4px 24px #bc987620;
+      background: #fff;
+      min-height: 230px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .about-img-box img {
+      width: 100%;
+      border-radius: 1.6rem;
+      object-fit: cover;
+      min-height: 220px;
+    }
+    .about-content {
+      flex: 2 1 310px;
+      padding: .3rem .8rem;
+    }
+    .about-subtitle {
+      text-transform: uppercase;
+      font-size: 1rem;
+      color: #be6d19;
+      font-weight: 700;
+      margin-bottom: .19rem;
+      letter-spacing:1.3px;
+    }
+    .about-title {
+      font-size: 2rem;
+      font-family: 'Montserrat',sans-serif;
+      color: #b47313;
+      font-weight: 700;
+      margin-bottom: .75rem;
+      letter-spacing:.2px;
+    }
+    .about-content p {
+      font-size: 1.05rem;
+      color: #381e01c0;
+    }
+    .about-list {
+      margin: 1.35rem 0 1.5rem 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.6rem;
+      padding: 0;
+      list-style: none;
+    }
+    .about-list li {
+      background: #ffe8b2;
+      color: #6b3401;
+      padding: 0.7rem 1.1rem;
+      border-radius: 1em;
+      font-size: .99rem;
+      font-weight: 600;
+      box-shadow:0 3px 8px #ffd18133;
+    }
+    .about-action {
+      display: inline-block;
+      background: linear-gradient(90deg, #ffd181 80%, #d97a3b 100%);
+      color: #3e2723;
+      font-weight: bold;
+      padding: 1rem 2.2rem;
+      border-radius: 2.2rem;
+      box-shadow: 0 2px 18px #ffd18195;
+      text-decoration: none;
+      font-size: 1.07rem;
+      letter-spacing: .5px;
+      text-align:center;
+      transition: background .18s;
+    }
+    .about-action:hover {
+      background:linear-gradient(90deg,#fdc13a 88%,#b1510b 100%);
+      color: #fff;
+    }
+    .promo-section {
+      display: flex;
+      flex-wrap: wrap;
+      padding: 2.5rem 12vw 2.5rem 12vw;
+      align-items: center;
+      background: #fffbeb;
+      gap: 2rem;
+    }
+    .promo-image {
+      flex: 1 1 250px;
+      text-align:center;
+    }
+    .promo-image img {
+      max-width: 330px;
+      width: 100%;
+      border-radius: 1.2rem;
+      box-shadow: 0 7px 32px #ffc10718;
+    }
+    .promo-content {
+      flex: 2 1 340px;
+      padding: .6rem 2rem;
+    }
+    .promo-title {
+      color: #d68511;
+      font-size: 1.7rem;
+      font-weight: 700;
+      font-family: 'Montserrat',sans-serif;
+      margin:0 0 1rem 0;
+    }
+    .promo-text {
+      font-size: 1.09rem;
+      color: #805f21;
+      margin-bottom: 1.2rem;
+    }
+    .promo-badge {
+      display: inline-block;
+      background: #ffd85c;
+      color: #965c00;
+      font-weight: bold;
+      padding: .5rem 1.6rem .5rem 1.6rem;
+      border-radius: 19px;
+      letter-spacing: .8px;
+      box-shadow: 0 1px 8px #ffd85c44;
+      font-size:1.1rem;
+    }
+    .testi-section {
+      background: #fff6ee;
+      padding: 2.2rem 12vw;
+      text-align: center;
+    }
+    .testi-title {
+      font-size: 1.5rem;
+      font-family: 'Montserrat',sans-serif;
+      color: #c48150;
+      margin-bottom: 2rem;
+      letter-spacing:.7px;
+      font-weight: 700;
+    }
+    .testi-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.6rem;
+      justify-content: center;
+    }
+    .testi-box {
+      background: #fff;
+      padding: 1rem 1.5rem 1.2rem 1.5rem;
+      border-radius: 1.2rem;
+      box-shadow: 0 2px 14px #9149090c;
+      max-width: 320px;
+      min-width: 210px;
+      flex: 1 1 215px;
+      margin-bottom:.7rem;
+      position: relative;
+    }
+    .testi-box:before {
+      content: "“";
+      font-size: 3rem;
+      color: #ffd85c;
+      position: absolute;
+      left: -16px; top: -28px;
+      opacity: .6;
+    }
+    .testi-user {
+      margin-top: .95rem;
+      font-weight: bold;
+      color: #bc7a15;
+      font-size:.96rem;
+      font-family: 'Montserrat',sans-serif;
+    }
+    .testi-rating {
+      color: #ffc107;
+      font-size:1.15rem;
+      margin-top: .3rem;
+    }
+    .faq-section {
+      padding: 2.5rem 12vw 2.7rem 12vw;
+      background: #fffdee;
+    }
+    .faq-title {
+      font-family: 'Montserrat',sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #d68511;
+      margin-bottom: 1.2rem;
+      text-align: center;
+    }
+    .faq-list { max-width: 700px; margin: 0 auto; }
+    .faq-list dt {
+      margin:1.13rem 0 0.2rem 0;
+      font-weight: bold;
+      color: #be6d19;
+    }
+    .faq-list dd {
+      margin: 0 0 1.1rem 1.4em;
+      font-size:1.06rem;
+      color: #3e2723;
+    }
+    .footer {
+      background: #3f2915;
+      color: #ffd85c;
+      text-align: center;
+      padding: 2rem 12vw 1.2rem 12vw;
+      font-size: 1.18rem;
+      margin-top:.3rem;
+      font-family: 'Montserrat',sans-serif;
+      letter-spacing:.7px;
+      border-top-left-radius: 16% 17px;
+      border-top-right-radius: 13% 15px;
+    }
+    .footer-contact {
+      color: #fff;
+      font-size: .92rem;
+      margin-top:.9rem;
+      letter-spacing: .1px;
+    }
+    @media (max-width:999px){
+      .top-bar, .header, nav, .main-section, .promo-section, .testi-section, .faq-section, .footer { padding-left: 3vw; padding-right: 3vw; }
+      .hero-content, .main-section { margin-left:0!important;}
+    }
+    @media (max-width:850px){
+      .main-section,.promo-section{flex-direction:column;}
+      .main-section>div,.promo-section>div{max-width:100%!important;}
+      .about-img-box{margin-bottom:1.3rem;}
+      .promo-content{padding:.7rem .1rem;}
+    }
+    @media(max-width:600px){
+      .top-bar,.header,nav,.main-section,.promo-section,.testi-section,.faq-section,.footer{padding-left:6px;padding-right:6px;}
+      .hero-content {max-width:95vw;}
+      .hero-title{font-size:1.1rem;}
+      .about-title{font-size:1rem;}
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div>
+      <span>📍 Jakarta</span>
+      <span> | </span>
+      <span>10.00AM - 6.00PM, Senin - Jumat</span>
+    </div>
+    <div>
+      <span>Follow us:</span>
+      <a href="https://www.instagram.com/julianatha13?igsh=OHNsMXZueHA4dGtr">IG</a>
+      <a href="https://www.threads.com/@julianatha13">Twitter</a>
+      <a href="https://wa.me/089513072007">WA</a>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <div class="header">
+    <span class="logo">MOODUP</span>
+    <div class="header-contact">
+      <i>☎</i> 0895-1307-2007 &nbsp; | &nbsp; <i>📧</i> coklatin@moodbooster.id
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav>
+    <ul class="nav-menu">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="produk.html">Produk</a></li>
+      <li><a href="#testi">Apa Kata Mereka?</a></li>
+      <li><a href="#promo">Promo Spesial</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#kontak">Kontak</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-title">
+        BAD MOOD? <br> COKLAT-IN AJA DULU!
+      </div>
+      <div class="hero-desc">
+        Manisnya bikin Senin rasa Minggu, instan bikin fresh! <br>
+        Obat stres paling ampuh, gak pahit, garansi ENAK!
+      </div>
+      <div class="hero-btns">
+        <a href="produk.html">Lihat Produk</a>
+        <a href="https://wa.me/6289513072007?text=Saya+mau+pesan+Coklat+Mood+Booster%21" target="_blank">Pesan Sekarang</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About / Feature Section -->
+  <section class="main-section">
+    <div class="about-img-box">
+      <img src="https://images.unsplash.com/photo-1606312619070-d48b4c652a52?fit=crop&w=620&q=80" alt="Coklat Mood Booster">
+    </div>
+    <div class="about-content">
+      <div class="about-subtitle">Welcome to MOODUP</div>
+      <div class="about-title">About Coklat Mood Booster</div>
+      <p>
+        Coklat Mood Booster adalah sahabat setia kamu di saat butuh asupan mood baik. Siap nemenin deadline, tugas kuliah, atau kapanpun butuh camilan manis &amp; instan bagi para Gen Z, mahasiswa, dan pekerja aktif!
+      </p>
+      <ul class="about-list">
+        <li>100% Coklat Asli</li>
+        <li>Mood Booster Instan</li>
+        <li>Rasa Super Enak</li>
+        <li>Praktis &amp; Mudah Dibawa</li>
+        <li>Bisa pesen online</li>
+        <li>Paket Hemat &amp; Promo</li>
+      </ul>
+      <a href="https://wa.me/6289513072007?text=Saya+mau+pesan+Coklat+Mood+Booster%21" class="about-action" target="_blank">
+        Discover More
+      </a>
+    </div>
+  </section>
+
+  <!-- Promo Section -->
+  <section class="promo-section" id="promo">
+    <div class="promo-image">
+      <img src="Komposisi-coklat-batangan-yang-enak-1024x614.webp" alt="Promo Mood Booster">
+    </div>
+    <div class="promo-content">
+      <div class="promo-title">🎁 PROMO SPESIAL BULAN INI!</div>
+      <div class="promo-text">
+        <b>Belanja Mood Booster sekarang, dapatkan:</b>
+        <ul>
+          <li>FREE ONGKIR Jawa &amp; Sumatera</li>
+          <li>Paket hemat: <b>Beli 3 Gratis 1</b></li>
+          <li>Stiker mood lucu di setiap pembelian</li>
+        </ul>
+        Promo terbatas hanya untuk 100 pemesan pertama! Buruan pesan sekarang sebelum kehabisan.
+      </div>
+      <span class="promo-badge">Kode Promo: MOODHEMAT</span>
+    </div>
+  </section>
+  <!-- Testimoni Section -->
+  <section class="testi-section" id="testi">
+    <div class="testi-title">Apa Kata Mereka?</div>
+    <div class="testi-wrap">
+      <div class="testi-box">
+        Enak banget, coklatnya lumer dan beneran mood balik happy! Cocok buat nemenin skripsi 💛
+        <div class="testi-user">Rara, Mahasiswa</div>
+        <div class="testi-rating">★★★★★</div>
+      </div>
+      <div class="testi-box">
+        Packagingnya lucu, rasanya enak, bantu banget waktu lembur di kantor!
+        <div class="testi-user">Reza, Pekerja Kantor</div>
+        <div class="testi-rating">★★★★★</div>
+      </div>
+      <div class="testi-box">
+        Ngerasa lebih santai dan semangat pas break, recommended banget pokoknya!
+        <div class="testi-user">Gita, Gen Z</div>
+        <div class="testi-rating">★★★★☆</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="faq-section" id="faq">
+    <div class="faq-title">FAQ</div>
+    <dl class="faq-list">
+      <dt>Apakah Mood Booster aman dikonsumsi setiap hari?</dt>
+      <dd>Pastinya aman! Terbuat dari coklat asli kualitas premium dan tanpa bahan berbahaya.</dd>
+      <dt>Bisa pesen satuan atau harus paketan?</dt>
+      <dd>Bisa banget beli satuan. Tapi, lebih hemat kalau ambil paket promo!</dd>
+      <dt>Ada varian rasa lain?</dt>
+      <dd>Saat ini tersedia rasa coklat klasik. Stay tuned untuk varian rasa baru ya!</dd>
+      <dt>Gimana cara pesan dan pembayaran?</dt>
+      <dd>Pilih tombol <b>Pesan Sekarang</b> di halaman ini, lalu admin akan hubungi via WhatsApp. Pembayaran bisa lewat transfer bank, e-wallet, atau COD untuk wilayah tertentu.</dd>
+    </dl>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer" id="kontak">
+    &copy; 2025 Coklat Mood Booster – Mood Enak, Hidup Santai 🍫
+    <div class="footer-contact">
+      <b>Alamat:</b> Jl. Happy Mood No. 22, Cirebon 12345 | 
+      <b>Email:</b> coklatin@moodbooster.id | 
+      <b>WA:</b> 0895-1307-2007
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Produk Coklat MoodUP</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;400&family=Open+Sans:wght@400;700&display=swap">
+  <style>
+    body {
+      font-family: 'Open Sans', Arial, sans-serif;
+      margin: 0;
+      background: #fff5ee;
+      color: #3e2723;
+    }
+    .header {
+      background: #3f2915;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.8rem 12vw;
+    }
+    .logo {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1.6rem;
+      color: #ffd85c;
+    }
+    nav {
+      background: #332212;
+      padding: .3rem 12vw;
+    }
+    .nav-menu {
+      margin: 0;
+      padding: 0;
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+    .nav-menu li { display: inline-block; }
+    .nav-menu a {
+      color: #ffd85c;
+      text-decoration: none;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      padding: .77em .22em;
+      transition: color 0.13s;
+    }
+    .nav-menu a.active,
+    .nav-menu a:hover { color: #fff; }
+    .produk-section {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 38px 16px 48px 16px;
+    }
+    .produk-title {
+      text-align: center;
+      font-family: 'Montserrat',sans-serif;
+      font-size: 2rem;
+      color: #c48150;
+      margin-bottom: 34px;
+      letter-spacing:.8px;
+    }
+    .produk-grid{
+      display: grid;
+      gap: 36px;
+      grid-template-columns: repeat(auto-fit,minmax(275px,1fr));
+    }
+    .produk-card{
+      background: #fff6e3;
+      border-radius: 16px;
+      box-shadow: 0 2px 14px #91490910;
+      text-align: center;
+      padding: 25px 17px 18px 17px;
+      display: flex; flex-direction: column; align-items:center;
+      transition:box-shadow .18s,transform .14s;
+      border:2px solid transparent;
+    }
+    .produk-card:hover {
+      box-shadow: 0 8px 25px #ffd18170;
+      border:2px solid #ffd85c;
+      transform: translateY(-6px) scale(1.03);
+    }
+    .produk-card img{
+      width: 163px; height:163px; object-fit:cover;
+      margin:0 0 18px 0;border-radius:10px;box-shadow:0 2px 9px #ffd85c33;
+      background:#fff;
+    }
+    .produk-card h3{
+      font-family:'Montserrat',sans-serif;
+      font-size:1.18rem;font-weight:bold;color:#a86418;margin-bottom:.3em;
+    }
+    .produk-card p{
+      color:#614e35;margin:2px 0 10px 0;font-size:.99rem;
+    }
+    .produk-price{
+      background: #ffd85c;
+      color: #965c00;
+      border-radius: 24px;
+      padding: 8px 22px;
+      font-size: 1.09em;
+      font-weight: bold;
+      margin: 10px 0 12px 0;
+    }
+    .produk-btn{
+      display:inline-block;
+      background:linear-gradient(90deg, #ffd181 80%, #d97a3b 100%);
+      color:#3e2723;
+      font-weight:700;
+      padding:.78em 2em;
+      border-radius:2em;
+      text-decoration:none;
+      font-family:"Montserrat",sans-serif;
+      font-size:1rem;
+      letter-spacing:.5px;
+      margin-top:10px;
+      box-shadow: 0 2px 18px #ffd18195;
+      transition:background .19s,color .17s;
+    }
+    .produk-btn:hover{
+      background:linear-gradient(90deg,#fdc13a 88%,#b1510b 100%);
+      color:#fff;
+    }
+    .back-home{
+      display:block;
+      margin:44px auto 0 auto;
+      text-align:center;
+      text-decoration:underline;
+      color:#b47313;
+      font-weight:600;
+      font-size:1.07rem;
+    }
+    @media (max-width:700px){
+      .produk-title{font-size:1.2rem;}
+      .produk-card img{width:120px;height:120px;}
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <div class="header">
+    <span class="logo">MOODUP</span>
+    <div>
+      <b>0895-1307-2007</b>
+    </div>
+  </div>
+  <!-- Navigation -->
+  <nav>
+    <ul class="nav-menu">
+      <li><a href="UTS_PEMPROGRAMAN_INTERNET_Julian_Atha_Maulana.html">Home</a></li>
+      <li><a href="produk.html" class="active">Produk</a></li>
+    </ul>
+  </nav>
+  <section class="produk-section">
+    <div class="produk-title">Lihat Produk MoodUp!</div>
+    <div class="produk-grid">
+      <div class="produk-card">
+        <img src="unnamed.jpg" alt="MoodUp Chocolate Bar">
+        <h3>Chocolate Bar MoodUP</h3>
+        <p>Coklat batangan premium, lumer banget di mulut! Mood langsung naik.</p>
+        <div class="produk-price">Rp 12.000</div>
+        <a class="produk-btn" href="https://wa.me/6289513072007?text=Pesan+Chocolate+Bar+MOODUP" target="_blank">Pesan Sekarang</a>
+      </div>
+      <div class="produk-card">
+        <img src="Chocolate-Crumble-Bars-6.jpg" alt="MoodUp Chocolate Snack">
+        <h3>Crumble Choco</h3>
+        <p>Mini choco bites, anti-stres dan pas buat cemilan kuliah, kerja, atau di mana saja.</p>
+        <div class="produk-price">Rp 9.000</div>
+        <a class="produk-btn" href="https://wa.me/6289513072007?text=Pesan+Choco+Snack+Daily+MOODUP" target="_blank">Pesan Sekarang</a>
+      </div>
+      <div class="produk-card">
+        <img src="lava-cake-1.jpg" alt="MoodUp Coklat Leleh">
+        <h3>Melted Lava lava cake</h3>
+        <p>Lelehnya coklat asli, bikin semua jadi makin happy. Praktis untuk dinikmati kapan saja!</p>
+        <div class="produk-price">Rp 15.000</div>
+        <a class="produk-btn" href="https://wa.me/6289513072007?text=Pesan+Melted+Choco+MOODUP" target="_blank">Pesan Sekarang</a>
+      </div>
+    </div>
+    <a href="UTS_PEMPROGRAMAN_INTERNET_Julian_Atha_Maulana.html" class="back-home">&larr; Kembali ke Beranda</a>
+  </section>
+</body>
+</html>
